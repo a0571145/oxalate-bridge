@@ -25,7 +25,7 @@ import (
 	"github.com/sketchain/oxalate-bridge/backend/internal/billing"
 	"github.com/sketchain/oxalate-bridge/backend/internal/health"
 	"github.com/sketchain/oxalate-bridge/backend/internal/keymeter"
-		"github.com/sketchain/oxalate-bridge/backend/internal/metrics"
+	"github.com/sketchain/oxalate-bridge/backend/internal/metrics"
 	"github.com/sketchain/oxalate-bridge/backend/internal/pricing"
 	"github.com/sketchain/oxalate-bridge/backend/internal/quota/quotaheaders"
 	"github.com/sketchain/oxalate-bridge/backend/internal/relaymsg"

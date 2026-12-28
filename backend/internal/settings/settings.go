@@ -6,7 +6,7 @@ package settings
 import (
 	"context"
 	"encoding/json"
-		"fmt"
+	"fmt"
 	"maps"
 	"math"
 	"strings"

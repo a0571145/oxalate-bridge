@@ -2339,8 +2339,10 @@ type PriceStatusOrigin string
 // Pricing defines model for Pricing.
 type Pricing struct {
 	// Items Union of the models of enabled accounts. Price = base input rate (model_ratio × 2 USD) × token multiplier × tier multiplier × model multiplier.
-	Items            []ModelPricing   `json:"items"`
-	TierMultipliers  TierMultipliers  `json:"tier_multipliers"`
+	Items           []ModelPricing  `json:"items"`
+	TierMultipliers TierMultipliers `json:"tier_multipliers"`
+
+	// TokenMultipliers Per-token-type billing multipliers relative to a model's base input price (default input×1 + cache_read×0.05 + cache_write_5m×1.25 + cache_write_1h×2 + output×5).
 	TokenMultipliers TokenMultipliers `json:"token_multipliers"`
 }
 
@@ -2833,8 +2835,10 @@ type Settings struct {
 	StickyTtlSeconds   int `json:"sticky_ttl_seconds"`
 
 	// StreamBacklogThreshold Settlement stream backlog (entries) that, held for 5 minutes, sends stream_backlog_high (default 1000).
-	StreamBacklogThreshold     int              `json:"stream_backlog_threshold"`
-	TierMultipliers            TierMultipliers  `json:"tier_multipliers"`
+	StreamBacklogThreshold int             `json:"stream_backlog_threshold"`
+	TierMultipliers        TierMultipliers `json:"tier_multipliers"`
+
+	// TokenMultipliers Per-token-type billing multipliers relative to a model's base input price (default input×1 + cache_read×0.05 + cache_write_5m×1.25 + cache_write_1h×2 + output×5).
 	TokenMultipliers           TokenMultipliers `json:"token_multipliers"`
 	UpstreamIdleTimeoutSeconds int              `json:"upstream_idle_timeout_seconds"`
 
@@ -2896,11 +2900,13 @@ type SettingsPatch struct {
 	StickyTtlSeconds           *int                           `json:"sticky_ttl_seconds,omitempty"`
 	StreamBacklogThreshold     *int                           `json:"stream_backlog_threshold,omitempty"`
 	TierMultipliers            *TierMultipliers               `json:"tier_multipliers,omitempty"`
-	TokenMultipliers           *TokenMultipliers              `json:"token_multipliers,omitempty"`
-	UpstreamIdleTimeoutSeconds *int                           `json:"upstream_idle_timeout_seconds,omitempty"`
-	VapidSubject               *string                        `json:"vapid_subject,omitempty"`
-	Watermark5hPercent         *float64                       `json:"watermark_5h_percent,omitempty"`
-	WatermarkPenalty           *float64                       `json:"watermark_penalty,omitempty"`
+
+	// TokenMultipliers Per-token-type billing multipliers relative to a model's base input price (default input×1 + cache_read×0.05 + cache_write_5m×1.25 + cache_write_1h×2 + output×5).
+	TokenMultipliers           *TokenMultipliers `json:"token_multipliers,omitempty"`
+	UpstreamIdleTimeoutSeconds *int              `json:"upstream_idle_timeout_seconds,omitempty"`
+	VapidSubject               *string           `json:"vapid_subject,omitempty"`
+	Watermark5hPercent         *float64          `json:"watermark_5h_percent,omitempty"`
+	WatermarkPenalty           *float64          `json:"watermark_penalty,omitempty"`
 }
 
 // SettingsPatchRelayErrorLocale defines model for SettingsPatch.RelayErrorLocale.
